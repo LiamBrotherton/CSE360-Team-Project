@@ -12,6 +12,12 @@ import inputRecognizer.LessonValidator;
  * inside the limit for the field it was asked about, so a person trying the prototype is not
  * refused for a mistake the stand-in made.</p>
  *
+ * <p> User story: Contributor Phase 3 epic, "I can use AI-based interactive writing, brainstorming,
+ * and searching tools to help me find good examples, include critical information, and express my
+ * thoughts well."</p>
+ *
+ * <p> Design: Stand-in assistant (Architecture Figure A2, deployment Figure A3); class diagram Detailed Design Figure D2.</p>
+ *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
  * @author Dhruv

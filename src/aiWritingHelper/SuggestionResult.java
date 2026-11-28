@@ -9,6 +9,12 @@ package aiWritingHelper;
  * Exactly one of the two values is meaningful, and the constructors make a mixed result
  * impossible.</p>
  *
+ * <p> User story: Contributor Phase 3 epic, "I can use AI-based interactive writing, brainstorming,
+ * and searching tools to help me find good examples, include critical information, and express my
+ * thoughts well."</p>
+ *
+ * <p> Design: Result type of the Writing Help Model; class diagram Detailed Design Figure D2.</p>
+ *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
  * @author Dhruv
@@ -30,6 +36,8 @@ public class SuggestionResult {
 	 * <p> Method: SuggestionResult success(String text) </p>
 	 *
 	 * <p> Description: Makes a result that carries suggested text. </p>
+	 *
+	 * <p> Tested by: AiWritingHelperTestingAutomation, every R1-R7 test reads the result through isOk, getText and getError. </p>
 	 *
 	 * @param text the suggested text, already cleaned and validated
 	 *

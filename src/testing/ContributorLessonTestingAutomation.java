@@ -59,20 +59,24 @@ public class ContributorLessonTestingAutomation {
 	/** Creates a new ContributorLessonTestingAutomation. */
 	public ContributorLessonTestingAutomation() {}
 
+	/** The database every test reads and changes. */
 	private static Database database;
 
-	private static int passed = 0;		// Counter of the number of passed tests
-	private static int failed = 0;		// Counter of the number of failed tests
+	/** Counter of the number of passed tests. */
+	private static int passed = 0;
+	/** Counter of the number of failed tests. */
+	private static int failed = 0;
 
-	// The checks of the current test that failed, one line each.  Empty means the test passed.
+	/** The checks of the current test that failed, one line each.  Empty means the test passed. */
 	private static StringBuilder problems = new StringBuilder();
 
-	// The two Contributor usernames for this run (no accounts are made for them).  Ann owns most lessons; Ben is the "other"
-	// Contributor used to show that one Contributor cannot reach another's lessons.
+	/** The first Contributor username for this run (no account is made for it).  Ann owns most lessons. */
 	private static String ann;
+	/** The second Contributor username, the "other" Contributor used to show that one Contributor
+	 *  cannot reach another's lessons. */
 	private static String ben;
 
-	// Every lesson ID this run created, so the finally block can remove them all
+	/** Every lesson ID this run created, so the finally block can remove them all. */
 	private static List<Integer> created = new ArrayList<Integer>();
 
 	/*

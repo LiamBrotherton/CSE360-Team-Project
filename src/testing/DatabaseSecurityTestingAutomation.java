@@ -131,6 +131,7 @@ public class DatabaseSecurityTestingAutomation {
 	 * SECTION A: Missing Authentication for Critical Function.  Login is the one authentication
 	 * check in the Database, so it is tested at its boundaries (wrong, empty, null, hostile input),
 	 * and then the critical functions are probed to see whether they ask who is calling.
+	 * Validates: Database.loginContributor, Database.loginAdmin, Database.updatePassword, Database.updateUserRole and Database.getUserAccountDetails.
 	 */
 	private static void sectionAuthentication() {
 		section("SECTION A: authentication");
@@ -180,6 +181,7 @@ public class DatabaseSecurityTestingAutomation {
 
 	/*****
 	 * SECTION A2: invitation codes, the other credential the Database issues.
+	 * Validates: Database.generateInvitationCode, Database.getRoleGivenAnInvitationCode, Database.getEmailAddressUsingCode and Database.removeInvitationAfterUse.
 	 */
 	private static void sectionInvitations() {
 		section("SECTION A2: invitation codes");
@@ -239,6 +241,7 @@ public class DatabaseSecurityTestingAutomation {
 	 * SECTION B: Authorization Bypass Through User-Controlled Key.  The lesson ID is the key a
 	 * person controls.  The owner-checked methods must hold at every ID; the ID-only methods are
 	 * probed to show where the protection stops.
+	 * Validates: Database.getLessonForContributor, Database.updateContributorLessonTitle, Database.deleteLessonForContributor, and the ID-only Database.getLessonById, Database.updateLessonTitle and Database.deleteLesson.
 	 */
 	private static void sectionKeyBypass() {
 		section("SECTION B: lesson ID as a key");
@@ -286,6 +289,7 @@ public class DatabaseSecurityTestingAutomation {
 	/*****
 	 * SECTION C: Security Misconfiguration.  The Database opens a file in the user's home folder
 	 * with H2's default account, so anything that can read the folder can open it.
+	 * Validates: The Database connection (the default account and the file location) and the password column of userDB.
 	 */
 	private static void sectionMisconfiguration() {
 		section("SECTION C: configuration");

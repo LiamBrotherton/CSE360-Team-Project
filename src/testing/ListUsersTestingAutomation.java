@@ -52,16 +52,22 @@ public class ListUsersTestingAutomation {
 	/** Creates a new ListUsersTestingAutomation. */
 	public ListUsersTestingAutomation() {}
 
+	/** The database every test reads and changes. */
 	private static Database database;
 
-	private static int passed = 0;		// Counter of the number of passed tests
-	private static int failed = 0;		// Counter of the number of failed tests
+	/** Counter of the number of passed tests. */
+	private static int passed = 0;
+	/** Counter of the number of failed tests. */
+	private static int failed = 0;
 
 	// The three disposable accounts this automation creates.  Between them they cover the
 	// populated, null, and empty-string variants of middleName and preferredFirstName.
-	private static String luAll;		// Plays all four roles, middle and preferred set
-	private static String luNone;		// Plays no roles, middle and preferred are null
-	private static String luOne;		// Plays Contributor only, middle and preferred are ""
+	/** Plays all four roles; middle and preferred names are set. */
+	private static String luAll;
+	/** Plays no roles; middle and preferred names are null. */
+	private static String luNone;
+	/** Plays Contributor only; middle and preferred names are the empty string. */
+	private static String luOne;
 
 	/**
 	 * This mainline displays a header to the console, performs the four sections of test

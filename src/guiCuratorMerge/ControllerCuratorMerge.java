@@ -76,7 +76,7 @@ public class ControllerCuratorMerge {
 		for (int id : chosenIds) {
 			LessonsLearned lesson = ViewCuratorMerge.theDatabase.getLessonById(id);	
 			if (Time.length() > 0) Time.append(" + ");
-			Time.append(lesson.getEffort());								
+			Time.append(lesson.getDuration());
 		}
 		
 		StringBuilder Effort = new StringBuilder();

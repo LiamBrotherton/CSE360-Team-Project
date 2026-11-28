@@ -41,6 +41,12 @@ import inputRecognizer.LessonValidator;
  * check (R1.1 to R9.12).  The page that uses this class, ViewWritingHelp, is covered by the manual
  * tests.</p>
  *
+ * <p> User story: Contributor Phase 3 epic, "I can use AI-based interactive writing, brainstorming,
+ * and searching tools to help me find good examples, include critical information, and express my
+ * thoughts well."</p>
+ *
+ * <p> Design: Writing Help Model (Architecture Figure A2); class diagram Detailed Design Figure D2; sequence Figure D3.</p>
+ *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
  * @author Dhruv
@@ -91,6 +97,8 @@ public class ModelAiWritingHelper {
 	 * that may be changed and is not locked (R2); the request is acceptable (R3).  Only then is the
 	 * assistant asked, so a refused request never costs the assistant any work.  Its reply is then
 	 * cleaned and validated (R4).  Nothing is saved (R5). </p>
+	 *
+	 * <p> Tested by: AiWritingHelperTestingAutomation tests R1.1-R1.5 (ownership), R2.1-R2.7 (fields and locks), R3.1-R3.7 (the request), R4.1-R4.12 (the reply), R5.1-R5.2 (not saved by asking) and R7.1 (plain data). </p>
 	 *
 	 * @param db			the database to read
 	 * @param assistant		the assistant to ask, which may be null
@@ -145,6 +153,8 @@ public class ModelAiWritingHelper {
 	 * reply that fails, or repeats one already kept, is dropped, and the Contributor gets the ones
 	 * that are left.  Only if every one is dropped does the Contributor get a message.  Nothing is
 	 * saved (R5). </p>
+	 *
+	 * <p> Tested by: AiWritingHelperTestingAutomation tests R8.1-R8.12 (the count, dropped and repeated alternatives, refused requests, a failing assistant, and not saving). </p>
 	 *
 	 * @param db			the database to read
 	 * @param assistant		the assistant to ask, which may be null
@@ -212,6 +222,8 @@ public class ModelAiWritingHelper {
 	 * typed, so characters that are special in a database command or a pattern, such as a quote or a
 	 * percent sign, are only ever ordinary characters. </p>
 	 *
+	 * <p> Tested by: AiWritingHelperTestingAutomation tests R9.1-R9.12 (matching, only the searcher's own lessons, the query limits, and special characters). </p>
+	 *
 	 * @param db			the database to read
 	 * @param username		the Contributor searching
 	 * @param query			the word or phrase to look for
@@ -254,6 +266,8 @@ public class ModelAiWritingHelper {
 	 * The save goes through the database's owner-checked update, which repeats the owner and lock
 	 * test inside the SQL (R7: the text is a bound value, never part of the command). </p>
 	 *
+	 * <p> Tested by: AiWritingHelperTestingAutomation tests R5.3-R5.4 (saving), R6.1-R6.7 (checking again, including a lock added after the suggestion) and R7.2-R7.3 (plain data). </p>
+	 *
 	 * @param db			the database to change
 	 * @param username		the Contributor accepting
 	 * @param lessonId		the lesson to change
@@ -285,6 +299,8 @@ public class ModelAiWritingHelper {
 	 * <p> Method: String checkPrompt(String prompt) </p>
 	 *
 	 * <p> Description: Checks a request: not blank, and at most MAX_PROMPT_LENGTH characters. </p>
+	 *
+	 * <p> Tested by: AiWritingHelperTestingAutomation tests R3.1-R3.7 and R8.9. </p>
 	 *
 	 * @param prompt the request to check
 	 *

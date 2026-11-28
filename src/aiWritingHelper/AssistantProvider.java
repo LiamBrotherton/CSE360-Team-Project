@@ -17,6 +17,12 @@ package aiWritingHelper;
  * directly and so does not depend on the one held here.  The provider itself is covered by the
  * manual tests of the Writing Help page.</p>
  *
+ * <p> User story: Contributor Phase 3 epic, "I can use AI-based interactive writing, brainstorming,
+ * and searching tools to help me find good examples, include critical information, and express my
+ * thoughts well."</p>
+ *
+ * <p> Design: The one place the assistant is chosen (Architecture Figure A3); class diagram Detailed Design Figure D2.</p>
+ *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
  * @author Dhruv

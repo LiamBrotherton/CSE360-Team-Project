@@ -40,6 +40,12 @@ import aiWritingHelper.ModelAiWritingHelper;
  * <p> Tested by: the rules behind every button are tested by AiWritingHelperTestingAutomation
  * (R1 to R9).  The page itself is covered by the manual tests of the Writing Help page.</p>
  *
+ * <p> User story: Contributor Phase 3 epic, "I can use AI-based interactive writing, brainstorming,
+ * and searching tools to help me find good examples, include critical information, and express my
+ * thoughts well."</p>
+ *
+ * <p> Design: View of the Writing Help MVC trio (Architecture Figure A2); class diagram Detailed Design Figure D2; sequence Figure D3.</p>
+ *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
  * @author Dhruv

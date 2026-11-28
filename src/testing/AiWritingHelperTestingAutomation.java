@@ -181,6 +181,7 @@ public class AiWritingHelperTestingAutomation {
 	/*****
 	 * R1: only the owning Contributor gets help.  Boundary IDs are used because the lesson ID is the
 	 * value a person controls, and the Model must treat every ID that is not theirs the same way.
+	 * Validates: ModelAiWritingHelper.requestSuggestion (requirement R1).
 	 */
 	private static void testR1Ownership() {
 		section("R1: ownership");
@@ -215,6 +216,7 @@ public class AiWritingHelperTestingAutomation {
 	/*****
 	 * R2: only title, body, and category, and only when unlocked.  A refused request must not reach
 	 * the assistant at all, so the call counter is checked.
+	 * Validates: ModelAiWritingHelper.requestSuggestion (requirement R2).
 	 */
 	private static void testR2Fields() {
 		section("R2: fields and locks");
@@ -246,6 +248,7 @@ public class AiWritingHelperTestingAutomation {
 	/*****
 	 * R3: the request text.  The limit is tested at 0, 1, the limit, and one past it, the boundaries
 	 * where an off-by-one would hide.
+	 * Validates: ModelAiWritingHelper.requestSuggestion and ModelAiWritingHelper.checkPrompt (requirement R3).
 	 */
 	private static void testR3Prompt() {
 		section("R3: request text");
@@ -281,6 +284,7 @@ public class AiWritingHelperTestingAutomation {
 	/*****
 	 * R4: the assistant's reply.  This is the heart of the prototype: the reply is untrusted input
 	 * and gets the same rules as something a person typed.
+	 * Validates: ModelAiWritingHelper.requestSuggestion and StubWritingAssistant.suggest (requirement R4).
 	 */
 	private static void testR4AssistantOutput() {
 		section("R4: assistant output");
@@ -339,6 +343,7 @@ public class AiWritingHelperTestingAutomation {
 
 	/*****
 	 * R5: asking for help never changes the lesson.
+	 * Validates: ModelAiWritingHelper.requestSuggestion and ModelAiWritingHelper.acceptSuggestion (requirement R5).
 	 */
 	private static void testR5NotSavedUntilAccepted() {
 		section("R5: not saved until accepted");
@@ -362,6 +367,7 @@ public class AiWritingHelperTestingAutomation {
 	/*****
 	 * R6: accepting checks everything again.  A lock or a different owner can appear between asking
 	 * and accepting, so trusting the earlier answer would let a locked field be changed.
+	 * Validates: ModelAiWritingHelper.acceptSuggestion (requirement R6).
 	 */
 	private static void testR6AcceptRechecks() {
 		section("R6: accept re-checks");
@@ -400,6 +406,7 @@ public class AiWritingHelperTestingAutomation {
 
 	/*****
 	 * R7: text that looks like a database command is just text.
+	 * Validates: ModelAiWritingHelper.requestSuggestion and ModelAiWritingHelper.acceptSuggestion (requirement R7).
 	 */
 	private static void testR7PlainData() {
 		section("R7: plain data");
@@ -422,6 +429,7 @@ public class AiWritingHelperTestingAutomation {
 	 * R8: brainstorming.  The count is tested at 0, 1, 5, and 6 because those are the edges of the
 	 * allowed range, and at the extreme integers because a count is the one number here that could
 	 * make a loop run for a very long time.
+	 * Validates: ModelAiWritingHelper.requestAlternatives, WritingAssistant.suggestAlternatives and StubWritingAssistant.suggest (requirement R8).
 	 */
 	private static void testR8Alternatives() {
 		section("R8: alternatives");
@@ -519,6 +527,7 @@ public class AiWritingHelperTestingAutomation {
 	 * R9: searching for examples.  The query is tested at 0, 1, the limit, and one over, and with text
 	 * that would matter if it were used in a database command or a pattern, because the search is
 	 * done over what the Contributor typed.
+	 * Validates: ModelAiWritingHelper.findExamples (requirement R9).
 	 */
 	private static void testR9Examples() {
 		section("R9: examples");

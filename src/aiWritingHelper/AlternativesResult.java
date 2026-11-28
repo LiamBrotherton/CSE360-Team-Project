@@ -14,6 +14,12 @@ import java.util.List;
  *
  * <p> Tested by: AiWritingHelperTestingAutomation, tests R8.1 to R8.9.</p>
  *
+ * <p> User story: Contributor Phase 3 epic, "I can use AI-based interactive writing, brainstorming,
+ * and searching tools to help me find good examples, include critical information, and express my
+ * thoughts well."</p>
+ *
+ * <p> Design: Result type of the Writing Help Model; class diagram Detailed Design Figure D2.</p>
+ *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
  * @author Dhruv

@@ -12,6 +12,12 @@ import java.util.List;
  * assistant.  That is what lets the tests use assistants that return bad answers on purpose, and
  * what lets a real service replace the stand-in later without touching the rules.</p>
  *
+ * <p> User story: Contributor Phase 3 epic, "I can use AI-based interactive writing, brainstorming,
+ * and searching tools to help me find good examples, include critical information, and express my
+ * thoughts well."</p>
+ *
+ * <p> Design: Assistant interface in the Writing Help component (Architecture Figure A2); class diagram Detailed Design Figure D2.</p>
+ *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
  * @author Dhruv
