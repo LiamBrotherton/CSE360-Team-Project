@@ -39,14 +39,23 @@ import javafx.stage.Stage;
  */
 public class ControllerMyLessonsTest {
 
+	/** JUnit makes one object for each test. */
+	public ControllerMyLessonsTest() {
+	}
+
+    /** The database the tests use. */
     private static Database db;
 
+    /** The window the page under test is shown on. */
     private Stage stage;
+    /** The Contributor the page is shown for. */
     private User testUser;
+    /** IDs of the lessons made by a test, so only those are deleted. */
     private final List<Integer> createdLessonIds = new ArrayList<>();
 
     /**
      * Opens the database connection for all tests to access.
+     * @throws Exception if the database cannot be opened or changed
      */
     @BeforeAll
     public static void setUpDatabase() throws Exception {
@@ -74,6 +83,7 @@ public class ControllerMyLessonsTest {
 
     /**
      * Sets ups fresh user and stage for each test
+     * @throws Exception if the database cannot be opened or changed
      */
     @BeforeEach
     public void setUpTests() throws Exception {
@@ -101,6 +111,7 @@ public class ControllerMyLessonsTest {
 
     /**
      * Removes test lessons and closes the test window after each test.
+     * @throws Exception if the database cannot be opened or changed
      */
     @AfterEach
     public void endTests() throws Exception {

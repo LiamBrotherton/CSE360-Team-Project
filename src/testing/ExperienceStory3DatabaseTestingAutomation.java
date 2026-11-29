@@ -18,16 +18,32 @@ import guiAddExperience.ModelAddExperience;
  * @version 1.00 2026-10-20
  */
 public class ExperienceStory3DatabaseTestingAutomation {
+
+	/** Default constructor is not used; the class is used through its other members. */
+	public ExperienceStory3DatabaseTestingAutomation() {
+	}
+    /** Counts the checks that passed. */
     private static int passed = 0;
+    /** Counts the checks that failed. */
     private static int failed = 0;
 
+    /**
+     * Reports one check and counts its result.
+     *
+     * @param title the name printed with the result
+     * @param condition what must be true
+     */
     private static void check(String title, boolean condition) {
         System.out.println((condition ? "PASS" : "FAIL") + " - " + title);
         if (condition) passed++;
         else failed++;
     }
 
-    /** Runs Story 3's database-level integration tests. Stop the JavaFX app first. */
+    /**
+     * Runs Story 3's database-level integration tests. Stop the JavaFX app first.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
         Database db = new Database();
         String owner = "story3_test_" + UUID.randomUUID().toString().substring(0, 8);

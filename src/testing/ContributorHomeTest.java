@@ -46,13 +46,17 @@ public class ContributorHomeTest {
 	/** Creates a new ContributorHomeTest. */
 	public ContributorHomeTest() {}
 
+	/** The database the tests use. */
 	private Database db;
 
 	// Made-up Contributor usernames, unique to this run so no real lessons are involved
+	/** A made-up Contributor who owns the test lessons. */
 	private final String TEST_CONTRIBUTOR = "Jack" + System.nanoTime() % 100000;
+	/** A second made-up Contributor, used to check separation. */
 	private final String OTHER_CONTRIBUTOR = "Jill" + System.nanoTime() % 100000;
 
 	// Every lesson a test creates, so it can be deleted afterwards
+	/** IDs of the lessons made by a test, so only those are deleted. */
 	private final List<Integer> created = new ArrayList<>();
 
 	/**

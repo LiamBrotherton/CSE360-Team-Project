@@ -20,6 +20,11 @@ import java.util.List;
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
+ * <p> Staff user stories: CON-AI-01 and CON-AI-02. </p>
+ *
+ * <p> Tested by: testing.AiWritingHelperTestingAutomation, which supplies its own assistants
+ * (R4 and R8). </p>
+ *
  * @author Dhruv
  *
  * @version 1.00		2026-11-09 Initial version
@@ -32,6 +37,8 @@ public interface WritingAssistant {
 	 * <p> Description: Returns suggested text for one lesson field.  The reply is untrusted: it may
 	 * be null, blank, too long, or contain control characters, and the caller must check it before
 	 * using it.  An implementation may throw a RuntimeException if its service is not available. </p>
+	 *
+	 * <p> User story: CON-AI-01. Tested by: AiWritingHelperTestingAutomation R4 tests. </p>
 	 *
 	 * @param field			LessonsLearned.FIELD_TITLE, LessonsLearned.FIELD_BODY, or LessonsLearned.FIELD_CATEGORY
 	 * @param currentText	the text the field holds now
@@ -50,6 +57,8 @@ public interface WritingAssistant {
 	 * each request, so an assistant that only knows how to give one answer still gives different
 	 * ones, and an implementation that can give a list in one call may override this.  Like a single
 	 * suggestion, every entry is untrusted and must be checked by the caller. </p>
+	 *
+	 * <p> User story: CON-AI-02. Tested by: AiWritingHelperTestingAutomation R8 tests. </p>
 	 *
 	 * @param field			LessonsLearned.FIELD_TITLE, LessonsLearned.FIELD_BODY, or LessonsLearned.FIELD_CATEGORY
 	 * @param currentText	the text the field holds now

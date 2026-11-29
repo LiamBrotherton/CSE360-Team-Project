@@ -25,6 +25,8 @@ package aiWritingHelper;
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
+ * <p> Staff user stories: CON-AI-01, CON-AI-02 and CON-AI-03 in Staff User Stories.pdf. </p>
+ *
  * @author Dhruv
  *
  * @version 1.00		2026-11-19 Initial version

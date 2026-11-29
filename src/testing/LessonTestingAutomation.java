@@ -24,29 +24,39 @@ public class LessonTestingAutomation {
 	/** Creates a new LessonTestingAutomation. */
 	public LessonTestingAutomation() {}
 
+	/** The database the tests use. */
 	private static Database database;
 
+	/** Counts the tests that passed. */
 	private static int passed = 0;		// Counter of the number of passed tests
+	/** Counts the tests that failed. */
 	private static int failed = 0;		// Counter of the number of failed tests
 
 	// The bullets of the current test that failed, one line each.  Empty means the test passed.
+	/** Collects why the current test failed. */
 	private static StringBuilder problems = new StringBuilder();
 
 	// The lessons that were in lessonDB before this run, so they can be put back afterward
+	/** The lessons stored before the run, put back afterwards. */
 	private static List<LessonsLearned> originalLessons = new ArrayList<LessonsLearned>();
 
 	// The ID that addLessonChecked most recently saved, or -1 if it saved nothing
+	/** The ID of the most recently added test lesson. */
 	private static int lastAddedId = -1;
 
 	// An ID that is not in the database, because only a handful of lessons are ever added
+	/** An ID that no lesson has. */
 	private static final int UNKNOWN_ID = 987654;
 
 	// Real sample data: Ed Discussion post #53, posted in the General category
+	/** The title used for test lessons. */
 	private static final String TITLE = "Review Session Recording from Christian Halas";
+	/** The body used for test lessons. */
 	private static final String BODY = "I saw the message from Christian Halas on Canvas that this "
 			+ "Wednesday at 2pm there will be a review session for the exam. Unfortunately, I have "
 			+ "an exam in a different course scheduled for exactly that time. Can the review "
 			+ "session be recorded so students unable to attend may watch it back?";
+	/** The category used for test lessons. */
 	private static final String CATEGORY = "General";
 
 	
@@ -140,7 +150,7 @@ public class LessonTestingAutomation {
 	 *
 	 * <p> Verifies that all three fields are saved correctly and that the lesson persists across sessions.</p>
 	 * 
-	 * @throws SQLException
+	 * @throws SQLException if the database cannot be read or changed
 	 * 
 	 */
 	private static void testAddValid() throws SQLException {
@@ -209,7 +219,7 @@ public class LessonTestingAutomation {
 	 *
 	 * <p> Verifies that the title, body, and category are initially unlocked and that 
 	 * lock settings remain in effect after the database is reopened.</p>
-	 * @throws SQLException
+	 * @throws SQLException if the database cannot be read or changed
 	 * 
 	 */
 	private static void testLockedDefaultFlags() throws SQLException {
@@ -319,7 +329,7 @@ public class LessonTestingAutomation {
 	 * <p> Tests deleting an existing lesson whose fields are not locked.</p>
 	 *
 	 * <p> Verifies that deletion is successful and that the lesson is gone from both the database and from the full list.</p>
-	 * @throws SQLException
+	 * @throws SQLException if the database cannot be read or changed
 	 */
 	private static void testDelete() throws SQLException {
 		startTest("Update or delete a lesson: delete");

@@ -9,14 +9,31 @@ import javafx.stage.Stage;
 import entityClasses.User;
 import guiTools.GuiStyle;
 
+/*******
+ * <p> Title: ViewCuratorAI Class. </p>
+ *
+ * <p> Description: The Curator AI Tools page.  A Curator pastes lesson text and asks for search
+ * terms or a refined version.  Results are shown only; nothing is saved to a lesson. </p>
+ *
+ * <p> User story: CUR-KEY-01 and CUR-EDIT-01. </p>
+ *
+ * <p> Design: Curator AI tools section of Architecture.pdf and Detailed Design.pdf. </p>
+ *
+ * <p> Tested by: manual test MT-01 for opening the page; no automated test. </p>
+ *
+ * @author Ravi Srinivasan
+ */
 public class ViewCuratorAI {
 
     private static double width = applicationMain.FoundationsMain.WINDOW_WIDTH;
     private static double height = applicationMain.FoundationsMain.WINDOW_HEIGHT;
 
     private static ViewCuratorAI theView;
+    /** The Stage that JavaFX has established for us. */
     protected static Stage theStage;
+    /** The Pane that holds all the widgets of this page. */
     protected static Pane theRootPane;
+    /** The signed-in Curator. */
     protected static User theUser;
     private static Scene theCuratorAIScene;
 
@@ -28,6 +45,13 @@ public class ViewCuratorAI {
     private static Button button_RefineText = new Button("Refine Lesson");
     private static Button button_Back = new Button("Back to Home");
 
+    /**
+     * Shows the Curator AI Tools page, building it the first time.
+     * <p> User story: CUR-KEY-01 and CUR-EDIT-01. Tested by: manual test MT-01. </p>
+     *
+     * @param ps the application window
+     * @param user the signed-in Curator
+     */
     public static void displayCuratorAI(Stage ps, User user) {
         theStage = ps;
         theUser = user;
@@ -39,6 +63,11 @@ public class ViewCuratorAI {
         theStage.show();
     }
 
+	/**
+	 * Builds the page: the text to work on, the result, and the buttons.
+	 * <p> User story: CUR-KEY-01 and CUR-EDIT-01. Tested by: no automated test of the page itself.
+	 * </p>
+	 */
     @SuppressWarnings("unused")
 	private ViewCuratorAI() {
         theRootPane = new Pane();
@@ -55,6 +84,7 @@ public class ViewCuratorAI {
         textArea_Input.setWrapText(true);
 
         textArea_Output.setPromptText("AI results will appear here...");
+        // Read-only, so a result cannot be mistaken for text that will be saved
         textArea_Output.setEditable(false);
         textArea_Output.setLayoutX(450);
         textArea_Output.setLayoutY(150);
@@ -84,6 +114,9 @@ public class ViewCuratorAI {
             button_RefineText.setDisable(true);
             textArea_Output.setText("Refining lesson...");
 
+            // Refinement runs off the JavaFX thread so the window stays responsive if the
+            // stand-in is replaced by a service that takes time to answer.  The button is
+            // disabled meanwhile so a second request cannot be started.
             javafx.concurrent.Task<String> task = new javafx.concurrent.Task<>() {
                 @Override
                 protected String call() {

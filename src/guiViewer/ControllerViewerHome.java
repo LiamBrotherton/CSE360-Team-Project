@@ -62,6 +62,9 @@ public class ControllerViewerHome {
 	 * <p> Description: Opens the All Lessons page, which lists every lesson in the database
 	 * for the current Viewer. </p>
 	 *
+	 * <p> User story: VIEW-01. Design: Viewer section of Architecture.pdf (Viewer Lessons
+	 * Components) and of Detailed Design.pdf. Tested by: no automated test of the page itself.
+	 * </p>
 	 */
 	protected static void performAllLessons() {
 	    ViewViewerLessons.displayAllLessons(
@@ -71,6 +74,10 @@ public class ControllerViewerHome {
 
 	/**
 	 * Opens the Viewer keyword-search page.
+	 *
+	 * <p> User story: VIEW-02. Design: Viewer section of Architecture.pdf (Viewer Lessons
+	 * Components) and of Detailed Design.pdf. Tested by: no automated test of the page itself.
+	 * </p>
 	 */
 	protected static void performSearchLessons() {
 	    ViewViewerLessons.displayAllLessons(

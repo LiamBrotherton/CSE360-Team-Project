@@ -8,18 +8,23 @@ import entityClasses.LessonsLearned;
  * <p> Title: ControllerCuratorMerge Class. </p>
  *
  * <p> Description: The Java/FX-based Time and Effort page controller.  It provides the actions for
- * the controls defined by the View class.  Back is navigation.  Merge and the visibility choice are
- * not built yet, so Merge displays a note. Visibility changes are saved in H2 and
- * require Curator authorization.</p>
+ * the controls defined by the View class.  Merge hands the chosen lessons to ModelCuratorMerge,
+ * which builds and saves the summary.  Visibility changes are saved in H2 and require Curator
+ * authorization.  Back is navigation.</p>
  *
  * <p> The class has been written assuming that the View is the only class that can invoke these
  * methods.  This is why each has been declared "protected".  Do not change any of these methods to
  * public.</p>
  *
- * <p> Tested by: testing.CuratorSummaryVisibilityTest verifies persistence and access;
- * JavaFX interactions also need manual testing.</p>
- *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
+ *
+ * <p> User story: CUR-STAT-01 to CUR-STAT-03 and CUR-VIS-01. </p>
+ *
+ * <p> Design: Architecture.pdf, Curator lesson locks and statistics visibility, Figure 1 and
+ * section 3.2; Detailed Design Figure 3 of that section. </p>
+ *
+ * <p> Tested by: testing.CuratorMergePrivacyTest and testing.CuratorSummaryVisibilityTest for
+ * the rules behind the buttons; manual test MT-H03. </p>
  *
  * @author Dhruv
  * @author Hassan Mohamed (visibility integration)
@@ -53,18 +58,22 @@ public class ControllerCuratorMerge {
 	 * <p> Method: performMerge() </p>
 	 *
 	 * <p> Description: This method reads the lessons chosen in the list, requires at least two, and
-	 * will merge their time and effort data into one statistical summary.  The merge itself is not
-	 * built yet, so after the check it only says so. </p>
+	 * shows the combined summary of their time and effort, which is saved with each chosen lesson
+	 * and stays hidden from Contributors until it is shared. </p>
 	 *
+	 * <p> User story: CUR-STAT-01 to CUR-STAT-03. Tested by: testing.CuratorMergePrivacyTest for
+	 * the summary; no automated test of the page itself. </p>
 	 */
 	protected static void performMerge() {
 
-		// Turn the chosen rows back into lesson IDs
+		// The list shows titles, which need not be unique, so the chosen rows are turned back into
+		// lesson IDs by position
 		List<Integer> chosenIds = new ArrayList<>();
 		for (int index : ViewCuratorMerge.list_Lessons.getSelectionModel().getSelectedIndices()) {
 			chosenIds.add(ViewCuratorMerge.lessonIds.get(index));
 		}
 
+		// One lesson has nothing to be combined with, so nothing is saved
 		if (chosenIds.size() < 2) {
 			ViewCuratorMerge.label_Message.setText("Choose at least two lessons to merge.");
 			return;
@@ -72,39 +81,18 @@ public class ControllerCuratorMerge {
 
 		ViewCuratorMerge.label_Message.setText(chosenIds.size() + " lessons merged");
 		
-		StringBuilder Time = new StringBuilder();
+		// The lessons are read again now, so the summary uses what is stored at this moment and not
+		// what was there when the list was filled
+		List<LessonsLearned> chosen = new ArrayList<>();
 		for (int id : chosenIds) {
-			LessonsLearned lesson = ViewCuratorMerge.theDatabase.getLessonById(id);	
-			if (Time.length() > 0) Time.append(" + ");
-			Time.append(lesson.getDuration());
+			chosen.add(ViewCuratorMerge.theDatabase.getLessonById(id));
 		}
-		
-		StringBuilder Effort = new StringBuilder();
-		for (int id : chosenIds) {
-			LessonsLearned lesson = ViewCuratorMerge.theDatabase.getLessonById(id);	
-			if (Effort.length() > 0) Effort.append(" + ");
-			Effort.append(lesson.getEffort());								
+
+		ViewCuratorMerge.area_Summary.setText(ModelCuratorMerge.buildSummary(chosen));
+		if (!ModelCuratorMerge.saveSummaries(ViewCuratorMerge.theDatabase,
+				ViewCuratorMerge.theUser, chosen)) {
+			ViewCuratorMerge.label_Message.setText(SAVE_FAILED);
 		}
-		
-		StringBuilder Title = new StringBuilder();
-		for (int id : chosenIds) {
-			LessonsLearned lesson = ViewCuratorMerge.theDatabase.getLessonById(id);	
-			if (Title.length() > 0) Title.append(" + ");
-			Title.append(lesson.getTitle());								
-		}
-		
-		String summary = "Lessons merged: " + chosenIds.size() + ", "+ Title.toString() + "\n"
-				+ "Time: " + Time.toString() + "\n"
-				+ "Effort: " + Effort.toString();
-		
-		ViewCuratorMerge.area_Summary.setText(summary);
-		for (int id : chosenIds) {
-			if (!ViewCuratorMerge.theDatabase.saveCuratorSummary(id, summary, ViewCuratorMerge.theUser)) {
-				ViewCuratorMerge.label_Message.setText(SAVE_FAILED);
-			}
-		}
-		return;
-		
 	}
 
 	/**********
@@ -113,6 +101,8 @@ public class ControllerCuratorMerge {
 	 * <p> Description: Saves the checkbox state for the currently selected Curator
      * summary and refreshes the screen from the database. </p>
 	 *
+	 * <p> User story: CUR-VIS-01. Tested by: testing.CuratorSummaryVisibilityTest and manual test
+	 * MT-H03. </p>
 	 */
 	protected static void performVisibilityChange() {
 		Integer lessonId = ViewCuratorMerge.targetLessonIds.get(
@@ -137,6 +127,7 @@ public class ControllerCuratorMerge {
 	 *
 	 * <p> Description: This method returns the Curator to the Curator Home page. </p>
 	 *
+	 * <p> User story: CUR-STAT-01. Tested by: no automated test of the page itself. </p>
 	 */
 	protected static void performBackToHome() {
 		guiCurator.ViewCuratorHome.displayCuratorHome(ViewCuratorMerge.theStage,

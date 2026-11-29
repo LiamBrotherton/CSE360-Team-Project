@@ -22,6 +22,13 @@ import javafx.stage.Stage;
  * This is a prototype: three core-field locks are not a transaction, and
  * the underlying database methods still need authorization enforcement.</p>
  *
+ * <p> User story: CUR-LOCK-01 to CUR-LOCK-03. </p>
+ *
+ * <p> Design: Architecture.pdf, Curator lesson locks and statistics visibility, Figure 1 and
+ * section 3.1; Detailed Design Figure 2 of that section. </p>
+ *
+ * <p> Tested by: manual tests MT-H01 and MT-H02. </p>
+ *
  * @author Hassan Mohamed
  * @version 1.0 2026-11-17
  */
@@ -44,6 +51,8 @@ public final class ViewCuratorLocks {
 
     /**
      * Displays the lock manager for a curator.
+     *
+     * <p> User story: CUR-LOCK-01. Tested by: manual test MT-H01. </p>
      *
      * @param stage the application's existing primary stage
      * @param user the signed-in user
@@ -148,7 +157,11 @@ public final class ViewCuratorLocks {
         return selected >= 0 && selected < lessonIds.size() ? lessonIds.get(selected) : -1;
     }
 
-    /** Reloads stored lessons so the interface reflects the current database. */
+    /**
+     * Reloads stored lessons so the interface reflects the current database.
+     *
+     * <p> User story: CUR-LOCK-01. Tested by: manual test MT-H01. </p>
+     */
     private void reloadLessons(int keepId) {
         lessonIds.clear();
         lessonsList.getItems().clear();
@@ -171,7 +184,11 @@ public final class ViewCuratorLocks {
         refreshSelectedStatus();
     }
 
-    /** Displays the three current flags for the selected lesson. */
+    /**
+     * Displays the three current flags for the selected lesson.
+     *
+     * <p> User story: CUR-LOCK-01, CUR-LOCK-02. Tested by: manual test MT-H01. </p>
+     */
     private void refreshSelectedStatus() {
         int id = selectedLessonId();
         if (id < 1) {
@@ -189,7 +206,12 @@ public final class ViewCuratorLocks {
                 + "Category: " + (lesson.getCategoryLocked() ? "LOCKED" : "Unlocked"));
     }
 
-    /** Changes a single field, then verifies its displayed status. */
+    /**
+     * Changes a single field, then verifies its displayed status.
+     *
+     * <p> User story: CUR-LOCK-01. Tested by: manual test MT-H01; rules by
+     * CuratorLockTestingAutomation. </p>
+     */
     private void changeOne(String field, boolean locked) {
         int id = selectedLessonId();
         if (id < 1) {
@@ -202,7 +224,12 @@ public final class ViewCuratorLocks {
         reloadLessons(id);
     }
 
-    /** Changes all three core fields; this is not an atomic full-lesson lock. */
+    /**
+     * Changes all three core fields; this is not an atomic full-lesson lock.
+     *
+     * <p> User story: CUR-LOCK-02. Tested by: manual test MT-H02; rules by
+     * CuratorLockTestingAutomation. </p>
+     */
     private void changeAll(boolean locked) {
         int id = selectedLessonId();
         if (id < 1) {

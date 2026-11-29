@@ -11,16 +11,30 @@ import entityClasses.LessonsLearnedList;
 /**
  * Model for retrieving, searching, and opening lessons for the Viewer page.
  *
+ * <p> User story: VIEW-01 and VIEW-02. </p>
+ *
+ * <p> Design: Viewer section of Architecture.pdf (Viewer Lessons Components) and of Detailed
+ * Design.pdf. </p>
+ *
+ * <p> Tested by: testing.ViewerLessonsTest. </p>
+ *
  * @author Alexis
  * @version 2.0 2026-11-11 added the remaining viewer functionality
  */
 public class ModelViewerLessons {
+
+	/** Default constructor is not used; the class is used through its other members. */
+	public ModelViewerLessons() {
+	}
 
     /** Message displayed when no lessons are available. */
     public static final String EMPTY_MESSAGE = "No lessons found.";
 
     /**
      * Retrieves all lessons from the database.
+     *
+     * <p> User story: VIEW-01. Tested by: ViewerLessonsTest
+     * testRetrievesEveryLessonWithoutDuplicates and testRejectsNullInputs. </p>
      *
      * @param db : the database connection
      * @return all lessons in database order
@@ -39,6 +53,9 @@ public class ModelViewerLessons {
      * Searches all lessons for a keyword in the title, category, or body.
      * Matching is not case-sensitive and uses partial-word matching for now.
      *
+     * <p> User story: VIEW-02. Tested by: no direct test; the matching it uses is tested through
+     * filterLessons. </p>
+     *
      * @param db : the database connection
      * @param keyword : the keyword to search for
      * @return lessons that contain the keyword
@@ -54,6 +71,9 @@ public class ModelViewerLessons {
     
     /**
      * Filters an lessons using a keyword.
+     *
+     * <p> User story: VIEW-02. Tested by: ViewerLessonsTest testSearchFindsMatchingLessons,
+     * testSearchReturnsEmptyWhenNoMatches and testEmptyKeywordReturnsAllLessons. </p>
      *
      * @param lessons : the list to search
      * @param keyword : the keyword used to search
@@ -100,6 +120,9 @@ public class ModelViewerLessons {
     /**
      * Converts a lesson into the text displayed in the Viewer list.
      *
+     * <p> User story: VIEW-01. Tested by: ViewerLessonsTest testFormatsLessonRows and
+     * testRejectsNullInputs. </p>
+     *
      * @param lesson : the lesson to format
      * @return the lesson title and category
      * @throws IllegalArgumentException if lesson is null
@@ -116,6 +139,9 @@ public class ModelViewerLessons {
 
     /**
      * Creates one display row for every lesson in the collection.
+     *
+     * <p> User story: VIEW-01. Tested by: ViewerLessonsTest testFormatsLessonRows,
+     * testEmptyLessonCollectionProducesNoRows and testRejectsNullInputs. </p>
      *
      * @param lessons : the collection of lessons
      * @return formatted lesson rows in the original order

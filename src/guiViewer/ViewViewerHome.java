@@ -20,6 +20,13 @@ import guiTools.GuiStyle;
  * 
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  * 
+ * <p> User story: VIEW-01 and VIEW-02; this page holds the All lessons and Search lessons
+ * buttons. </p>
+ *
+ * <p> Design: Viewer section of Architecture.pdf (Viewer Home Components). </p>
+ *
+ * <p> Tested by: no automated test of the page itself. </p>
+ *
  * @author Lynn Robert Carter
  * 
  * @version 1.00		2025-04-20 Initial version
@@ -54,21 +61,26 @@ public class ViewViewerHome {
 	
 	// GUI Area 1: It informs the user about the purpose of this page, whose account is being used,
 	// and a button to allow this user to update the account settings
+	/** The title at the top of the page. */
 	protected static Label label_PageTitle = new Label();
+	/** Shows who is signed in. */
 	protected static Label label_UserDetails = new Label();
 	private static Label label_Subtitle = new Label("Pick a task to get started.");
+	/** Opens the Account Update page. */
 	protected static Button button_UpdateThisUser = new Button("Account Update");
 
 	// GUI Area 2: One button for each TP2 lesson feature a Viewer will use, each on its own card.
-	// Until a feature is built its button opens the Coming Soon page.
-	/** The button that opens the list of all the lessons (implemented). */
+	// Both buttons open the lesson list page, which holds the keyword search.
+	/** The button that opens the list of all the lessons. */
 	protected static Button button_AllLessons = new Button("All lessons");
-	/** The button that opens the keyword search of the lessons (a placeholder for now). */
+	/** The button that opens the keyword search of the lessons. */
 	protected static Button button_SearchLessons = new Button("Search lessons");
 
 	// GUI Area 3: This is last of the GUI areas.  It is used for quitting the application and for
 	// logging out.
+	/** Returns to the login page. */
 	protected static Button button_Logout = new Button("Logout");
+	/** Ends the program. */
 	protected static Button button_Quit = new Button("Quit");
 
 	// This is the end of the GUI objects for the page.
@@ -80,11 +92,15 @@ public class ViewViewerHome {
 	// Reference for the in-memory database so this package has access
 	private static Database theDatabase = applicationMain.FoundationsMain.database;
 
+	/** The Stage that JavaFX has established for us. */
 	protected static Stage theStage;			// The Stage that JavaFX has established for us	
+	/** The Pane that holds all the widgets of this page. */
 	protected static Pane theRootPane;			// The Pane that holds all the GUI widgets
+	/** The signed-in user. */
 	protected static User theUser;				// The current logged in User
 	
 	private static Scene theViewerHomeScene;		// The shared Scene each invocation populates
+	/** The number of the role this home page serves. */
 	protected static final int theRole = 3;		// Admin: 1; Contributor: 2; Viewer: 3; Curator: 4
 
 	/*-*******************************************************************************************

@@ -16,10 +16,21 @@ import guiTools.GuiStyle;
 /**
  * Read-only lesson detail page for Viewers.
  *
+ * <p> User story: VIEW-03. </p>
+ *
+ * <p> Design: Viewer section of Architecture.pdf (Lesson Detail Component) and of Detailed
+ * Design.pdf. </p>
+ *
+ * <p> Tested by: no automated test of the page itself. </p>
+ *
  * @author Alexis
  * @version 1.00 2026-11-19 Initial Viewer detail page.
  */
 public class ViewViewerLessonDetail {
+
+	/** Default constructor is not used; the class is used through its other members. */
+	public ViewViewerLessonDetail() {
+	}
 
     private static final double width = applicationMain.FoundationsMain.WINDOW_WIDTH;
     private static final double height = applicationMain.FoundationsMain.WINDOW_HEIGHT;
@@ -54,6 +65,8 @@ public class ViewViewerLessonDetail {
 
     /**
      * Displays the requested lesson without allowing edits.
+     *
+     * <p> User story: VIEW-03. Tested by: no automated test of the page itself. </p>
      *
      * @param stage : the application stage
      * @param user : the currently authenticated Viewer
@@ -91,6 +104,8 @@ public class ViewViewerLessonDetail {
 
     /**
      * Initializes the read-only detail page.
+     *
+     * <p> User story: VIEW-03. Tested by: no automated test of the page itself. </p>
      */
     private static void initializePage() {
 

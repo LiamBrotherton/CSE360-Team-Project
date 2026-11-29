@@ -22,17 +22,29 @@ import entityClasses.LessonsLearnedList;
  * 
  */
 public class ContributorVisibilityTestingAutomation {
+
+	/** Default constructor is not used; the class is used through its other members. */
+	public ContributorVisibilityTestingAutomation() {
+	}
+    /** The database the tests use. */
     private static Database database;
 
+    /** Counts the tests that passed. */
     private static int passed = 0;		// Counts the number of passed tests
+	/** Counts the tests that failed. */
 	private static int failed = 0;		// Counts the number of failed tests
 
+    /** The first test Contributor. */
     private static String contributorA; //First Contributor for testing visibility 
+    /** The second test Contributor. */
     private static String contributorB; //Second Contributor for testing visibility 
 
     //Contributors future lesson IDs, A belongs to Contributor A and B to B.
+    /** The first lesson of Contributor A. */
     private static int lessonA1 = -1;
+    /** The second lesson of Contributor A. */
     private static int lessonA2 = -1;
+    /** The lesson of Contributor B. */
     private static int lessonB1 = -1;
 
     /**

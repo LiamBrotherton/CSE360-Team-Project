@@ -5,7 +5,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * <h1>StaffActionValidatorTest</h1>
+ * <p> Title: StaffActionValidatorTest Class. </p>
+ *
  * Test suite designed to run comprehensive boundary value and coverage validations
  * against the StaffActionValidator component. This class ensures absolute functional
  * parity with the Epic 3 operational guidelines and the baseline Concept of Operations rules.
@@ -16,8 +17,15 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class StaffActionValidatorTest {
 
+	/** JUnit makes one object for each test. */
+	public StaffActionValidatorTest() {
+	}
+
+    /** The validator under test. */
     private StaffActionValidator validator;
+    /** A role ID that is accepted. */
     private final String validRole = "Staff_E3";
+    /** An input code that is accepted. */
     private final String validCode = "EP3REQA2";
 
     /**
@@ -32,6 +40,8 @@ public class StaffActionValidatorTest {
     /**
      * Test Case 1: Standard Valid Data Aggregation (Positive Test Path)
      * Verifies standard compliance processing when fields meet baseline parameters.
+     *
+     * <p> Validates: StaffActionValidator.validateEntry. </p>
      */
     @Test
     public void testStandardValidDataAggregation() {
@@ -47,6 +57,8 @@ public class StaffActionValidatorTest {
     /**
      * Test Case 2: Alphanumeric Code Violation (Negative Security Test Path)
      * Assesses perimeter safety behavior when command characters contaminate variables.
+     *
+     * <p> Validates: StaffActionValidator.validateEntry. </p>
      */
     @Test
     public void testAlphanumericCodeViolation() {
@@ -63,6 +75,8 @@ public class StaffActionValidatorTest {
     /**
      * Test Case 3: Exact Maximum Text Boundary (Boundary Value Testing)
      * Verifies that the string storage threshold handles character bounds up to 1000 characters.
+     *
+     * <p> Validates: StaffActionValidator.validateEntry. </p>
      */
     @Test
     public void testExactMaximumTextBoundary() {
@@ -82,6 +96,8 @@ public class StaffActionValidatorTest {
     /**
      * Test Case 4: Text Capacity Threshold Overflow (Negative Boundary Testing)
      * Assesses that the 1000 character limit successfully drops over-capacity arguments.
+     *
+     * <p> Validates: StaffActionValidator.validateEntry. </p>
      */
     @Test
     public void testTextCapacityThresholdOverflow() {
@@ -101,6 +117,8 @@ public class StaffActionValidatorTest {
     /**
      * Test Case 5: Null Variable Entry Interaction (Robustness Testing)
      * Verifies that empty memory references return validation failure flags instead of crashing the app.
+     *
+     * <p> Validates: StaffActionValidator.validateEntry. </p>
      */
     @Test
     public void testNullVariableEntryInteraction() {

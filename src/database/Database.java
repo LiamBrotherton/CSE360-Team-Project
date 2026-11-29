@@ -85,6 +85,7 @@ public class Database {
 	 * Allows integration tests to use their own isolated H2 database instead of
 	 * the application database in ~/FoundationDatabase. The application keeps
 	 * using the default constructor and its existing persistent database.
+	 * @param jdbcUrl the address of the H2 database to open
 	 */
 	public Database(String jdbcUrl) {
 		if (jdbcUrl == null || jdbcUrl.isBlank()) {
@@ -167,7 +168,8 @@ public class Database {
 	    		+ "expEffort VARCHAR(255), "
 	    		+ "addedBy VARCHAR(255), "
 	    		+ "curatorSummary VARCHAR(4000), "
-	    		+ "curatorSummaryVisible BOOL DEFAULT FALSE)";	// Curator-added statistics are hidden by default
+	    		+ "curatorSummaryVisible BOOL DEFAULT FALSE, "	// Curator-added statistics are hidden by default
+	    		+ "curatorSummaryForContributor VARCHAR(4000))";
 	    statement.execute(lessonTable);
 
 	    // A database made before the addedBy column existed already has a lessonDB table, so
@@ -177,6 +179,7 @@ public class Database {
 	    // Existing databases must gain the Phase 3 columns without deleting saved lessons.
 	    statement.execute("ALTER TABLE lessonDB ADD COLUMN IF NOT EXISTS curatorSummary VARCHAR(4000)");
 	    statement.execute("ALTER TABLE lessonDB ADD COLUMN IF NOT EXISTS curatorSummaryVisible BOOL DEFAULT FALSE");
+	    statement.execute("ALTER TABLE lessonDB ADD COLUMN IF NOT EXISTS curatorSummaryForContributor VARCHAR(4000)");
 	}
 
 
@@ -2022,21 +2025,52 @@ public class Database {
      * ============================================================================ */
 
     /**
-     * Saves a Curator-created statistical summary for one destination lesson.
-     * Liam's merge calculation can call this method once a summary is produced.
+     * Saves a Curator-created summary that the lesson's Contributor may read in full once it is
+     * shared.  Use it only for text that holds nothing from another Contributor's lesson.
      * Replacing a summary automatically hides the new result until approved again.
      *
+     * <p> User story: CUR-STAT-03. Design: Architecture.pdf, Curator lesson locks and statistics
+     * visibility, Figure 1 and section 3.2; Detailed Design Figure 3 of that section. Tested by:
+     * testing.CuratorSummaryVisibilityTest. </p>
+     *
+     * @param lessonId the lesson the summary belongs to
+     * @param summary the text both the Curator and, once shared, the Contributor read
+     * @param actor the signed-in user, who must be a Curator
      * @return true only when an authorized Curator saved a nonblank summary
      */
     public boolean saveCuratorSummary(int lessonId, String summary, User actor) {
-        if (actor == null || !actor.getCuratorRole() || summary == null || summary.isBlank()) {
+        return saveCuratorSummary(lessonId, summary, summary, actor);
+    }
+
+    /**
+     * Saves a Curator-created summary in two versions: the full one for Curators, and the one the
+     * lesson's Contributor may read once it is shared.  Replacing a summary automatically hides
+     * the new result until approved again.
+     *
+     * <p> User story: CUR-STAT-03, CUR-VIS-02. Design: Architecture.pdf, Curator lesson locks and
+     * statistics visibility, Figure 1 and section 3.2; Detailed Design Figure 3 of that section.
+     * Tested by: testing.CuratorMergePrivacyTest. </p>
+     *
+     * @param lessonId the lesson the summary belongs to
+     * @param summary the full text, read only by Curators
+     * @param contributorSummary the text the original Contributor may read
+     * @param actor the signed-in user, who must be a Curator
+     * @return true only when an authorized Curator saved two nonblank texts
+     */
+    public boolean saveCuratorSummary(int lessonId, String summary, String contributorSummary,
+            User actor) {
+        if (actor == null || !actor.getCuratorRole() || summary == null || summary.isBlank()
+                || contributorSummary == null || contributorSummary.isBlank()) {
             return false;
         }
-        String sql = "UPDATE lessonDB SET curatorSummary = ?, "
+        // Both texts and the hidden flag change in one statement, so a Contributor can never be
+        // left reading an old shared copy beside a new full summary.
+        String sql = "UPDATE lessonDB SET curatorSummary = ?, curatorSummaryForContributor = ?, "
                 + "curatorSummaryVisible = FALSE WHERE id = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, summary);
-            statement.setInt(2, lessonId);
+            statement.setString(2, contributorSummary);
+            statement.setInt(3, lessonId);
             return statement.executeUpdate() == 1;
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -2048,6 +2082,14 @@ public class Database {
      * Sets whether the destination lesson's Curator-produced summary can be seen by
      * its original Contributor.  Only a Curator can change the setting, and the
      * summary must already exist (no meaningless checkbox changes).
+     *
+     * <p> User story: CUR-VIS-01. Design: Architecture.pdf, Curator lesson locks and statistics
+     * visibility, Figure 1 and section 3.2; Detailed Design Figure 3 of that section. Tested by:
+     * testing.CuratorSummaryVisibilityTest. </p>
+     * @param lessonId the lesson to look at
+     * @param visible true to share the summary with the lesson's Contributor
+     * @param actor the signed-in user
+     * @return true if an authorized Curator changed the setting
      */
     public boolean setCuratorSummaryVisibility(int lessonId, boolean visible, User actor) {
         if (actor == null || !actor.getCuratorRole()) return false;
@@ -2063,7 +2105,15 @@ public class Database {
         }
     }
 
-    /** Returns the stored visibility setting without exposing the summary itself. */
+    /**
+     * Returns the stored visibility setting without exposing the summary itself.
+     *
+     * <p> User story: CUR-VIS-01. Design: Architecture.pdf, Curator lesson locks and statistics
+     * visibility, Figure 1 and section 3.2; Detailed Design Figure 3 of that section. Tested by:
+     * testing.CuratorSummaryVisibilityTest. </p>
+     * @param lessonId the lesson to look at
+     * @return true if a stored summary is shared
+     */
     public boolean isCuratorSummaryVisible(int lessonId) {
         String sql = "SELECT curatorSummaryVisible FROM lessonDB WHERE id = ? "
                 + "AND curatorSummary IS NOT NULL";
@@ -2079,14 +2129,23 @@ public class Database {
     }
 
     /**
-     * Returns statistics only to a Curator, or to the original Contributor when
-     * the Curator has explicitly enabled sharing. Other users get no data.
-     * The permission check happens here in the data layer, not only in the GUI.
+     * Returns the full statistics to a Curator, and the Contributor version to the
+     * original Contributor when the Curator has explicitly enabled sharing. Other
+     * users get no data. The permission check happens here in the data layer, not
+     * only in the GUI.
+     *
+     * <p> User story: CUR-VIS-02. Design: Architecture.pdf, Curator lesson locks and statistics
+     * visibility, Figure 1 and section 3.2; Detailed Design Figure 3 of that section. Tested by:
+     * testing.CuratorSummaryVisibilityTest and testing.CuratorMergePrivacyTest. </p>
+     *
+     * @param lessonId the lesson the summary belongs to
+     * @param viewer the signed-in user
+     * @return the text this user may read, or the empty String
      */
     public String getCuratorSummaryForViewer(int lessonId, User viewer) {
         if (viewer == null) return "";
-        String sql = "SELECT curatorSummary, curatorSummaryVisible, addedBy "
-                + "FROM lessonDB WHERE id = ?";
+        String sql = "SELECT curatorSummary, curatorSummaryForContributor, "
+                + "curatorSummaryVisible, addedBy FROM lessonDB WHERE id = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, lessonId);
             try (ResultSet rs = statement.executeQuery()) {
@@ -2097,7 +2156,11 @@ public class Database {
                 boolean isOwner = viewer.getContributorRole()
                         && viewer.getUserName() != null
                         && viewer.getUserName().equals(rs.getString("addedBy"));
-                return isOwner && rs.getBoolean("curatorSummaryVisible") ? summary : "";
+                if (!isOwner || !rs.getBoolean("curatorSummaryVisible")) return "";
+                // A summary saved before the Contributor version existed may name other people's
+                // lessons.  It is withheld instead of falling back to the full text.
+                String shared = rs.getString("curatorSummaryForContributor");
+                return shared == null ? "" : shared;
             }
         } catch (SQLException ex) {
             ex.printStackTrace();

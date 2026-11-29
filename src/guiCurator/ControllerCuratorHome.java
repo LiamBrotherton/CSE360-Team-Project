@@ -51,39 +51,17 @@ public class ControllerCuratorHome {
 	}	
 
 	/**********
-	 * <p> Method: performLessons() </p>
-	 *
-	 * <p> Description: This method directs the user to the All Lessons page, where a Curator
-	 * chooses a lesson to review, lock, or refine. </p>
-	 *
-	 */
-	protected static void performLessons() {
-		guiCuratorLessons.ViewCuratorLessons.displayCuratorLessons(ViewCuratorHome.theStage,
-				ViewCuratorHome.theUser);
-	}
-
-	/**********
 	 * <p> Method: performTimeAndEffort() </p>
 	 *
 	 * <p> Description: This method directs the user to the Time and Effort page, where a Curator
 	 * combines the time and effort of several lessons. </p>
 	 *
+	 * <p> User story: CUR-STAT-01 to CUR-STAT-03 and CUR-VIS-01. Tested by: manual test MT-H03
+	 * opens this page. </p>
 	 */
 	protected static void performTimeAndEffort() {
 		guiCuratorMerge.ViewCuratorMerge.displayCuratorMerge(ViewCuratorHome.theStage,
 				ViewCuratorHome.theUser);
-	}
-
-	/**********
-	 * <p> Method: performSearchTerms() </p>
-	 *
-	 * <p> Description: This method directs the user to the Search Terms page, where a Curator builds
-	 * the list of search terms for a lesson. </p>
-	 *
-	 */
-	protected static void performSearchTerms() {
-		guiCuratorSearchTerms.ViewCuratorSearchTerms.displayCuratorSearchTerms(
-				ViewCuratorHome.theStage, ViewCuratorHome.theUser);
 	}
 
 	/**********
@@ -111,6 +89,11 @@ public class ControllerCuratorHome {
 	}
 	
 	// Here is the new performAITools method
+    /**
+     * Opens the Curator AI Tools page.
+     * <p> User story: CUR-KEY-01 and CUR-EDIT-01. Design: Curator AI tools section of
+     * Architecture.pdf and Detailed Design.pdf. Tested by: manual test MT-01. </p>
+     */
     protected static void performAITools() {
         guiCuratorAI.ViewCuratorAI.displayCuratorAI(
                 ViewCuratorHome.theStage, ViewCuratorHome.theUser);

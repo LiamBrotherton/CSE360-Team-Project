@@ -145,6 +145,8 @@ public class ControllerLessonDetail {
 	 * Contributor can ask an assistant for a suggestion, brainstorm, or search their own lessons for
 	 * examples.  The Writing Help page checks that the lesson is still this Contributor's. </p>
 	 *
+	 * <p> User story: CON-AI-01 to CON-AI-03. Design: Architecture Figure A2, Lesson Details opens
+	 * Writing Help. Tested by: manual test MT-W1. </p>
 	 */
 	protected static void performWritingHelp() {
 		guiWritingHelp.ViewWritingHelp.displayWritingHelp(ViewLessonDetail.theStage,
@@ -155,6 +157,11 @@ public class ControllerLessonDetail {
      * Shows a Curator-added statistical summary only if the currently logged-in
      * Contributor owns the lesson and the Curator explicitly enabled visibility.
      * Every click re-reads the protected data, so a revoked permission takes effect.
+     *
+     * <p> User story: CUR-VIS-02. Design: Architecture.pdf, Curator lesson locks and statistics
+     * visibility, section 3.3. Tested by: testing.CuratorSummaryVisibilityTest and
+     * testing.CuratorMergePrivacyTest for the data returned; manual test MT-H04 for the button.
+     * </p>
      */
     protected static void performViewStatistics() {
         String summary = ViewLessonDetail.theDatabase.getCuratorSummaryForViewer(

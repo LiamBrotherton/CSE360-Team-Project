@@ -21,10 +21,21 @@ import guiTools.GuiStyle;
 /**
  * JavaFX View that displays, searches, and open available lessons to a Viewer.
  *
+ * <p> User story: VIEW-01 to VIEW-03. </p>
+ *
+ * <p> Design: Viewer section of Architecture.pdf (Viewer Lessons Components) and of Detailed
+ * Design.pdf. </p>
+ *
+ * <p> Tested by: no automated test of the page itself. </p>
+ *
  * @author Alexis
  * @version 2.0 finished implementing viewer user stories
  */
 public class ViewViewerLessons {
+
+	/** Default constructor is not used; the class is used through its other members. */
+	public ViewViewerLessons() {
+	}
 
     /** Standard application window dimensions. */
     private static final double width = applicationMain.FoundationsMain.WINDOW_WIDTH;
@@ -68,6 +79,8 @@ public class ViewViewerLessons {
     /**
      * Displays all lessons for the current Viewer.
      *
+     * <p> User story: VIEW-01. Tested by: no automated test of the page itself. </p>
+     *
      * @param stage the application stage
      * @param user the currently authenticated Viewer
      */
@@ -98,6 +111,8 @@ public class ViewViewerLessons {
     /**
      * Searches lessons using a keyword and displays the results.
      *
+     * <p> User story: VIEW-02. Tested by: no automated test of the page itself. </p>
+     *
      * @param keyword : the keyword entered by the Viewer
      */
     public static void displaySearchResults(String keyword) {
@@ -113,6 +128,8 @@ public class ViewViewerLessons {
     
     /**
      * Restores the current results after the Viewer closes a lesson so the don't have to type keyword ever time
+     *
+     * <p> User story: VIEW-03. Tested by: no automated test of the page itself. </p>
      *
      * @param stage : the application stage
      * @param user : the currently authenticated Viewer
@@ -131,6 +148,8 @@ public class ViewViewerLessons {
     
     /**
      * Updates the displayed rows and their corresponding lessons.
+     *
+     * <p> User story: VIEW-01, VIEW-02. Tested by: no automated test of the page itself. </p>
      *
      * @param lessons : the lessons needing to be displayed
      * @param title : the page title
@@ -154,6 +173,8 @@ public class ViewViewerLessons {
     /**
      * Displays a message to the Viewer.
      *
+     * <p> User story: VIEW-03. Tested by: no automated test of the page itself. </p>
+     *
      * @param message the message to display
      */
     protected static void showMessage(String message) {
@@ -162,6 +183,8 @@ public class ViewViewerLessons {
     
     /**
      * Initializes the page layout, widgets, and event handlers.
+     *
+     * <p> User story: VIEW-01 to VIEW-03. Tested by: no automated test of the page itself. </p>
      */
     private static void initializePage() {
 

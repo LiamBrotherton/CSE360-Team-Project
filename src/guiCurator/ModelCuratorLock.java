@@ -15,6 +15,14 @@ import entityClasses.User;
  * production implementation, role validation should be enforced at the
  * database/service boundary using the authenticated session.</p>
  *
+ * <p> User story: CUR-LOCK-01 and CUR-LOCK-02; the lock flags set here are what CUR-LOCK-03
+ * checks before a deletion. </p>
+ *
+ * <p> Design: Architecture.pdf, Curator lesson locks and statistics visibility, Figure 1 and
+ * section 3.1; Detailed Design Figure 2 of that section. </p>
+ *
+ * <p> Tested by: testing.CuratorLockTestingAutomation and manual tests MT-H01 and MT-H02. </p>
+ *
  * @author Hassan Mohamed
  * @version 1.0 2026-11-17
  */
@@ -35,6 +43,9 @@ public final class ModelCuratorLock {
 
     /**
      * Changes the lock for a single core field.
+     *
+     * <p> User story: CUR-LOCK-01. Tested by: CuratorLockTestingAutomation: the single-field,
+     * non-curator, null-actor, invalid-field and missing-lesson cases. </p>
      *
      * @param db connected lessons database
      * @param actor currently logged-in user
@@ -61,6 +72,9 @@ public final class ModelCuratorLock {
      * not yet an atomic database transaction and does not cover experience
      * data; those are future integration requirements.</p>
      *
+     * <p> User story: CUR-LOCK-02. Tested by: CuratorLockTestingAutomation: the lock-all,
+     * unlock-all, non-curator and delete cases. </p>
+     *
      * @param db connected lessons database
      * @param actor currently logged-in user
      * @param lessonId database ID of the selected lesson
@@ -82,6 +96,9 @@ public final class ModelCuratorLock {
 
     /**
      * Determines whether a name identifies a lockable core field.
+     *
+     * <p> User story: CUR-LOCK-01. Tested by: CuratorLockTestingAutomation, Invalid field
+     * rejected. </p>
      *
      * @param field candidate field name
      * @return true only for title, body, or category

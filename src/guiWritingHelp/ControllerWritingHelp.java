@@ -28,9 +28,11 @@ import entityClasses.LessonsLearned;
  * and searching tools to help me find good examples, include critical information, and express my
  * thoughts well."</p>
  *
- * <p> Design: Controller of the Writing Help MVC trio (Architecture Figure A2); class diagram Detailed Design Figure D2; sequence Figure D3.</p>
+ * <p> Design: Controller of the Writing Help MVC trio (Architecture Figure A2); class diagram Detailed Design Figure D2; sequence Figures D3a and D3b.</p>
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
+ *
+ * <p> Staff user stories: CON-AI-01, CON-AI-02 and CON-AI-03 in Staff User Stories.pdf. </p>
  *
  * @author Dhruv
  *
@@ -68,6 +70,8 @@ public class ControllerWritingHelp {
 	 * the suggestion box, where the Contributor can change it.  Nothing is saved (R5).  If the
 	 * request is refused, the reason is shown and the suggestion box is left as it was. </p>
 	 *
+	 * <p> User story: CON-AI-01. Tested by: manual test MT-W3; rules by
+	 * AiWritingHelperTestingAutomation R1 to R5. </p>
 	 */
 	protected static void performSuggest() {
 		SuggestionResult result = ModelAiWritingHelper.requestSuggestion(
@@ -90,6 +94,8 @@ public class ControllerWritingHelp {
 	 * field and lists them.  Choosing one copies it into the suggestion box.  If every idea is
 	 * refused, the reason is shown (R8). </p>
 	 *
+	 * <p> User story: CON-AI-02. Tested by: manual test MT-W4; rules by
+	 * AiWritingHelperTestingAutomation R8. </p>
 	 */
 	protected static void performBrainstorm() {
 		AlternativesResult result = ModelAiWritingHelper.requestAlternatives(
@@ -115,6 +121,8 @@ public class ControllerWritingHelp {
 	 * request box, and lists the lessons that match.  A search that finds nothing says so, and one
 	 * that is refused shows the reason (R9). </p>
 	 *
+	 * <p> User story: CON-AI-03. Tested by: manual tests MT-W6, MT-W8 and MT-W13; rules by
+	 * AiWritingHelperTestingAutomation R9. </p>
 	 */
 	protected static void performExamples() {
 		ExamplesResult result = ModelAiWritingHelper.findExamples(ViewWritingHelp.theDatabase,
@@ -143,6 +151,7 @@ public class ControllerWritingHelp {
 	 * into the suggestion box.  An example is shown in the message line, and is not copied, because
 	 * what is in the suggestion box is what Use this text would save. </p>
 	 *
+	 * <p> User story: CON-AI-02, CON-AI-03. Tested by: manual tests MT-W5 and MT-W7. </p>
 	 */
 	protected static void performOptionChosen() {
 		int row = ViewWritingHelp.list_Options.getSelectionModel().getSelectedIndex();
@@ -166,6 +175,8 @@ public class ControllerWritingHelp {
 	 * the text changed by the Contributor, since the suggestion was made.  The reason is shown if
 	 * the save is refused. </p>
 	 *
+	 * <p> User story: CON-AI-01. Tested by: manual tests MT-W9 to MT-W11; rules by
+	 * AiWritingHelperTestingAutomation R6 and R7. </p>
 	 */
 	protected static void performAccept() {
 		String problem = ModelAiWritingHelper.acceptSuggestion(ViewWritingHelp.theDatabase,
@@ -185,6 +196,7 @@ public class ControllerWritingHelp {
 	 * <p> Description: This method returns the Contributor to the Lesson Details page for the lesson,
 	 * which reads the lesson again, so a change that was saved is shown there. </p>
 	 *
+	 * <p> User story: CON-AI-01. Tested by: manual test MT-W14. </p>
 	 */
 	protected static void performBack() {
 		guiLessonDetail.ViewLessonDetail.displayLessonDetail(ViewWritingHelp.theStage,

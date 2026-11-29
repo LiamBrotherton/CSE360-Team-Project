@@ -20,6 +20,10 @@ import inputRecognizer.LessonValidator;
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
+ * <p> Staff user stories: CON-AI-01 and CON-AI-02. </p>
+ *
+ * <p> Tested by: testing.AiWritingHelperTestingAutomation, in the R4 and R8 tests. </p>
+ *
  * @author Dhruv
  *
  * @version 1.00		2026-11-09 Initial version
@@ -37,6 +41,9 @@ public class StubWritingAssistant implements WritingAssistant {
 	 *
 	 * <p> Description: Returns "AI draft: " followed by the request, cut to the longest length the
 	 * field allows. </p>
+	 *
+	 * <p> User story: CON-AI-01, CON-AI-02. Tested by: AiWritingHelperTestingAutomation R4 and R8
+	 * tests. </p>
 	 *
 	 * @param field			the lesson field the draft is for
 	 * @param currentText	the text the field holds now, not used by the stand-in

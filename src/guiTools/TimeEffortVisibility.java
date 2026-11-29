@@ -20,6 +20,13 @@ import entityClasses.User;
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
+ * <p> User story: CUR-VIS-02. </p>
+ *
+ * <p> Design: stand-alone rule class; no application page calls it yet, and summary sharing in
+ * the application is enforced by Database.getCuratorSummaryForViewer. </p>
+ *
+ * <p> Tested by: testing.TimeEffortVisibilityTest. </p>
+ *
  * @author Liam Brotherton
  *
  * @version 1.00		2026-11-11 Initial version
@@ -51,6 +58,8 @@ public class TimeEffortVisibility {
 	 * method hides it from every user who is not a Curator, including a null viewer.  When the
 	 * requirements say nothing about a case, the safe choice is to show less, because a value
 	 * shown by mistake cannot be taken back, while a value hidden by mistake can be fixed.</p>
+	 *
+	 * <p> User story: CUR-VIS-02. Tested by: testing.TimeEffortVisibilityTest. </p>
 	 *
 	 * @param value		the duration or effort text stored with the lesson, which may be null
 	 * @param hidden	true if a Curator has marked this lesson's time/effort data as hidden

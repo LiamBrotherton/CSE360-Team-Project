@@ -45,9 +45,12 @@ import inputRecognizer.LessonValidator;
  * and searching tools to help me find good examples, include critical information, and express my
  * thoughts well."</p>
  *
- * <p> Design: Writing Help Model (Architecture Figure A2); class diagram Detailed Design Figure D2; sequence Figure D3.</p>
+ * <p> Design: Writing Help Model (Architecture Figure A2); class diagram Detailed Design Figure D2; sequence Figures D3a and D3b.</p>
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
+ *
+ * <p> Staff user stories: CON-AI-01 (requirements R1 to R7), CON-AI-02 (R8) and CON-AI-03
+ * (R9). </p>
  *
  * @author Dhruv
  *

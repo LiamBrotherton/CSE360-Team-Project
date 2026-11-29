@@ -22,10 +22,24 @@ import entityClasses.User;
  */
 public class UserTests {
 
+	/** JUnit makes one object for each test. */
+	public UserTests() {
+	}
+
 	// A password with a known value, so the tests can look for it in other output
+	/** A known password, so the tests can search other output for it. */
 	private static final String PASSWORD = "Password1!";
 
 	// Builds a User with every field filled in and the given roles
+	/**
+	 * Builds a user with every field filled in and the given roles.
+	 *
+	 * @param admin true to give the Admin role
+	 * @param contributor true to give the Contributor role
+	 * @param viewer true to give the Viewer role
+	 * @param curator true to give the Curator role
+	 * @return the test user
+	 */
 	private User makeUser(boolean admin, boolean contributor, boolean viewer, boolean curator) {
 		return new User("jdoe", PASSWORD, "John", "Q", "Doe", "Johnny", "jdoe@asu.edu",
 				admin, contributor, viewer, curator);

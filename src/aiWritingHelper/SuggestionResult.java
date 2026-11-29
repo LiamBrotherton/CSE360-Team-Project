@@ -17,6 +17,8 @@ package aiWritingHelper;
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
+ * <p> Staff user stories: CON-AI-01. </p>
+ *
  * @author Dhruv
  *
  * @version 1.00		2026-11-09 Initial version

@@ -17,16 +17,32 @@ import inputRecognizer.LessonValidator;
  */
 public class ExperienceValidationTestingAutomation {
 
+	/** Default constructor is not used; the class is used through its other members. */
+	public ExperienceValidationTestingAutomation() {
+	}
+
+    /** Counts the checks that passed. */
     private static int passed = 0;
+    /** Counts the checks that failed. */
     private static int failed = 0;
 
+    /**
+     * Reports one check and counts its result.
+     *
+     * @param title the name printed with the result
+     * @param condition what must be true
+     */
     private static void check(String title, boolean condition) {
         System.out.println((condition ? "PASS" : "FAIL") + " - " + title);
         if (condition) passed++;
         else failed++;
     }
 
-    /** Runs positive and negative input-validation cases for experience information. */
+    /**
+     * Runs positive and negative input-validation cases for experience information.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
         String validWhat = "Reviewed the failed test output";
         String validHow = "Reran the test after changing the JavaFX VM arguments";

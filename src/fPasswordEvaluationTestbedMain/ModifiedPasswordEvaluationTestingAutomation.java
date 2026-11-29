@@ -11,7 +11,9 @@ public class ModifiedPasswordEvaluationTestingAutomation {
 	/** Creates a new ModifiedPasswordEvaluationTestingAutomation. */
 	public ModifiedPasswordEvaluationTestingAutomation() {}
 	
+	/** Counts the tests that passed. */
 	static int numPassed = 0;	// Counter of the number of passed tests
+	/** Counts the tests that failed. */
 	static int numFailed = 0;	// Counter of the number of failed tests
 
 	/**
@@ -70,6 +72,13 @@ public class ModifiedPasswordEvaluationTestingAutomation {
 	 * that the interactive JavaFX mainline uses, interprets the returned value,
 	 * and displays the interpreted result.
 	 */
+	/**
+	 * Runs one password test and counts whether the result was the expected one.
+	 *
+	 * @param testCase the number of the test case
+	 * @param inputText the password to check
+	 * @param expectedPass true if it should be accepted
+	 */
 	private static void performTestCase(int testCase, String inputText, boolean expectedPass) {
 				
 		/************** Display an individual test case header **************/
@@ -121,6 +130,7 @@ public class ModifiedPasswordEvaluationTestingAutomation {
 		displayEvaluation();
 	}
 	
+	/** Prints the result of the evaluation for the current test. */
 	private static void displayEvaluation() {
 		
 		if (fPasswordPopUpWindow.Model.foundUpperCase)

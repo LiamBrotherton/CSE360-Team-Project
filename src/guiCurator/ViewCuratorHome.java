@@ -20,6 +20,11 @@ import entityClasses.User;
  * 
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  * 
+ * <p> User story: the entry point for the Curator stories (CUR-KEY, CUR-EDIT, CUR-STAT,
+ * CUR-VIS and CUR-LOCK). </p>
+ *
+ * <p> Tested by: manual tests MT-H01, MT-H03 and MT-01 start from this page. </p>
+ *
  * @author Lynn Robert Carter
  * 
  * @version 1.00		2025-04-20 Initial version
@@ -60,22 +65,27 @@ public class ViewCuratorHome {
 	
 	// GUI Area 1: It informs the user about the purpose of this page, whose account is being used,
 	// and a button to allow this user to update the account settings
+	/** The title at the top of the page. */
 	protected static Label label_PageTitle = new Label();
+	/** Shows who is signed in. */
 	protected static Label label_UserDetails = new Label();
 	private static Label label_Subtitle = new Label("Review and protect lesson content.");
+	/** Opens the Account Update page. */
 	protected static Button button_UpdateThisUser = new Button("Account Update");
 	/** Opens the HW3 lesson-lock manager. */
 	private static Button button_ManageLocks = new Button("Manage locks");
 
 	// GUI Area 2: one button for each Curator page, each shown on its own feature card.  Manage
-	// Locks (declared above) opens the working lock page; the others open the layout page and the
+	// Locks (declared above) opens the lock page; the others open the Time and Effort page and the
 	// AI page.
 	private static Button button_TimeAndEffort = new Button("Combine data");
 	private static Button button_AITools = new Button("Open AI tools");
 
 	// GUI Area 3: This is last of the GUI areas.  It is used for quitting the application and for
 	// logging out.
+	/** Returns to the login page. */
 	protected static Button button_Logout = new Button("Logout");
+	/** Ends the program. */
 	protected static Button button_Quit = new Button("Quit");
 
 	// This is the end of the GUI objects for the page.
@@ -87,11 +97,15 @@ public class ViewCuratorHome {
 	// Reference for the in-memory database so this package has access
 	private static Database theDatabase = applicationMain.FoundationsMain.database;
 
+	/** The Stage that JavaFX has established for us. */
 	protected static Stage theStage;			// The Stage that JavaFX has established for us	
+	/** The Pane that holds all the widgets of this page. */
 	protected static Pane theRootPane;			// The Pane that holds all the GUI widgets
+	/** The signed-in user. */
 	protected static User theUser;				// The current logged in User
 	
 	private static Scene theCuratorHomeScene;		// The shared Scene each invocation populates
+	/** The number of the role this home page serves. */
 	protected static final int theRole = 4;		// Admin: 1; Contributor: 2; Viewer: 3; Curator: 4
 
 	/*-*******************************************************************************************

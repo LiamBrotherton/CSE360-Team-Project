@@ -1,7 +1,8 @@
 package prototype;
 
 /**
- * <h1>StaffActionValidator</h1>
+ * <p> Title: StaffActionValidator Class. </p>
+ *
  * The StaffActionValidator class acts as the perimeter gatekeeper for incoming
  * staff data payloads before they move deeper into the business logic or 
  * persistence layers. It explicitly mitigates CWE-20 (Improper Input Validation)
@@ -10,11 +11,22 @@ package prototype;
  * <p>Following the Foundations architectural rules, this component provides clean,
  * stateless boolean evaluations to prevent invalid states from corrupting the H2 database.</p>
  * 
+ * <p> User story: none in Staff User Stories.pdf; HW3 prototype for requirements REQ-VAL-01 to
+ * REQ-VAL-03. </p>
+ *
+ * <p> Design: stand-alone prototype that the application does not call. </p>
+ *
+ * <p> Tested by: prototype.StaffActionValidatorTest. </p>
+ *
  * @author Ravi Srinivasan
  * @version 1.0
  * @since 2026-11-08
  */
 public class StaffActionValidator {
+
+	/** Makes a validator; it holds no state. */
+	public StaffActionValidator() {
+	}
 
     /** The maximum acceptable character length for evaluation summaries. */
     private static final int MAX_TEXT_LENGTH = 1000;
@@ -26,6 +38,8 @@ public class StaffActionValidator {
      * Validates an entry request submitted by a system staff role-player.
      * Captures incoming metadata boundaries to ensure full structural compliance.
      * 
+     * <p> Tested by: prototype.StaffActionValidatorTest. </p>
+     *
      * @param roleId       The structural identification string of the staff role-player
      * @param inputCode    The operational sequence identifier code
      * @param summaryText  The raw descriptive text narrative aggregating lesson trends

@@ -44,9 +44,11 @@ import aiWritingHelper.ModelAiWritingHelper;
  * and searching tools to help me find good examples, include critical information, and express my
  * thoughts well."</p>
  *
- * <p> Design: View of the Writing Help MVC trio (Architecture Figure A2); class diagram Detailed Design Figure D2; sequence Figure D3.</p>
+ * <p> Design: View of the Writing Help MVC trio (Architecture Figure A2); class diagram Detailed Design Figure D2; sequence Figures D3a and D3b.</p>
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
+ *
+ * <p> Staff user stories: CON-AI-01, CON-AI-02 and CON-AI-03 in Staff User Stories.pdf. </p>
  *
  * @author Dhruv
  *
@@ -144,6 +146,8 @@ public class ViewWritingHelp {
 	 * exists, or is not this Contributor's, the My Lessons page is shown instead with the message
 	 * saying so, the same as the Lesson Details page does.  Otherwise the page is cleared of any
 	 * earlier suggestion, and shown.</p>
+	 *
+	 * <p> User story: CON-AI-01. Tested by: manual test MT-W1. </p>
 	 *
 	 * @param ps specifies the JavaFX Stage to be used for this GUI and it's methods
 	 *

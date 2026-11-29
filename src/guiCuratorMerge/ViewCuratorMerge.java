@@ -36,17 +36,21 @@ import guiTools.GuiStyle;
  * and on making the merged information visible to the Contributor or not.</p>
  *
  * <p> The list of lessons is read fresh from the database each time the page is displayed, so
- * changes made elsewhere show up the next time the Curator arrives.  Merging the data and saving
- * the visibility choice arrive with the feature.</p>
+ * changes made elsewhere show up the next time the Curator arrives.  ModelCuratorMerge builds and
+ * saves the summary.</p>
  *
  * <p> The class has been written using a singleton design pattern and is the View portion of the
  * Model, View, Controller pattern.  All access starts by invoking the static method
  * displayCuratorMerge.</p>
  *
- * <p> Backend permission and persistence rules are covered by
- * testing.CuratorSummaryVisibilityTest. Checkbox interaction requires a manual GUI test.</p>
- *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
+ *
+ * <p> User story: CUR-STAT-01 to CUR-STAT-03 and CUR-VIS-01. </p>
+ *
+ * <p> Design: Architecture.pdf, Curator lesson locks and statistics visibility, Figure 1 and
+ * section 3.2; Detailed Design Figure 3 of that section. </p>
+ *
+ * <p> Tested by: manual tests MT-H03 and MT-H05. </p>
  *
  * @author Dhruv
  * @author Hassan Mohamed (visibility integration)
@@ -90,8 +94,11 @@ public class ViewCuratorMerge {
 
 	private static Label label_Summary = new Label("Combined summary");
 	private static Label label_TargetLesson = new Label("Saved summary for lesson");
+	/** Chooses the lesson whose saved summary is shown. */
 	protected static ComboBox<String> combo_TargetLesson = new ComboBox<>();
+	/** The lesson ID behind each entry of the saved-summary selector. */
 	protected static Map<String, Integer> targetLessonIds = new HashMap<>();
+	/** Shows the combined or saved summary; it cannot be edited. */
 	protected static TextArea area_Summary = new TextArea();
 
 	/** Whether Contributors can see the combined summary.  Off, so the summary stays with the
@@ -132,6 +139,8 @@ public class ViewCuratorMerge {
 	 * to see if the page has been setup.  If not, it instantiates the class, which initializes all
 	 * the static aspects of the GUI widgets.  It then clears the message, sets the Scene onto the
 	 * stage, makes it visible, and fills the list of lessons from the database.</p>
+	 *
+	 * <p> User story: CUR-STAT-01, CUR-VIS-01. Tested by: manual tests MT-H03 and MT-H05. </p>
 	 *
 	 * @param ps specifies the JavaFX Stage to be used for this GUI and it's methods
 	 *
@@ -176,6 +185,7 @@ public class ViewCuratorMerge {
 		list_Lessons.getItems().clear();
 		lessonIds.clear();
 		for (LessonsLearned lessonsLearned : lessons.getLessons()) {
+			// A lesson without experience information has nothing to combine, so it is not offered
 			if (lessonsLearned.getDuration() == null || lessonsLearned.getEffort() == null) continue;
 			list_Lessons.getItems().add(lessonsLearned.getTitle());
 			lessonIds.add(lessonsLearned.getId());
@@ -194,6 +204,8 @@ public class ViewCuratorMerge {
 	 * This is a singleton and is only performed once.  Subsequent uses fill in the list using
 	 * the displayCuratorMerge method.</p>
 	 *
+	 * <p> User story: CUR-STAT-01, CUR-VIS-01. Tested by: no automated test of the page itself.
+	 * </p>
 	 */
 	private ViewCuratorMerge() {
 
@@ -295,7 +307,11 @@ public class ViewCuratorMerge {
 				label_Message, button_Merge, button_BackToHome);
 	}
 
-    /** Refreshes the summary text and checkbox for the selected destination lesson. */
+    /**
+     * Refreshes the summary text and checkbox for the selected destination lesson.
+     *
+     * <p> User story: CUR-STAT-03, CUR-VIS-01. Tested by: manual tests MT-H03 and MT-H05. </p>
+     */
     protected static void refreshSelectedSummary() {
         Integer lessonId = targetLessonIds.get(combo_TargetLesson.getValue());
         boolean valid = lessonId != null && theUser != null && theUser.getCuratorRole();

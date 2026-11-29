@@ -21,10 +21,16 @@ import guiViewer.ModelViewerLessons;
 /**
  * Tests the Viewer requirement to retrieve and display all lessons.
  *
+ * <p> User stories validated: VIEW-01 and VIEW-02. </p>
+ *
  * @author Alexis
  * @version 1.00 2026-11-11 Initial prototype tests.
  */
 public class ViewerLessonsTest {
+
+	/** JUnit makes one object for each test. */
+	public ViewerLessonsTest() {
+	}
 
     /** Database connection used by the tests. */
     private Database db;
@@ -84,6 +90,8 @@ public class ViewerLessonsTest {
 
     /**
      * Verifies that every stored lesson is returned exactly once.
+     *
+     * <p> Validates: ModelViewerLessons.lessonsFor (VIEW-01). </p>
      */
     @Test
     public void testRetrievesEveryLessonWithoutDuplicates() {
@@ -124,6 +132,8 @@ public class ViewerLessonsTest {
 
     /**
      * Verifies that lesson records are converted into display rows.
+     *
+     * <p> Validates: ModelViewerLessons.rowText and rowsFor (VIEW-01). </p>
      */
     @Test
     public void testFormatsLessonRows() {
@@ -156,6 +166,8 @@ public class ViewerLessonsTest {
 
     /**
      * Verifies that an empty collection produces no display rows.
+     *
+     * <p> Validates: ModelViewerLessons.rowsFor and EMPTY_MESSAGE (VIEW-01). </p>
      */
     @Test
     public void testEmptyLessonCollectionProducesNoRows() {
@@ -171,6 +183,8 @@ public class ViewerLessonsTest {
 
     /**
      * Verifies that null inputs are rejected.
+     *
+     * <p> Validates: ModelViewerLessons.lessonsFor, rowsFor and rowText (VIEW-01). </p>
      */
     @Test
     public void testRejectsNullInputs() {
@@ -192,6 +206,8 @@ public class ViewerLessonsTest {
     
     /**
      * Verifies that keyword searching finds lessons by title, category, and body.
+     *
+     * <p> Validates: ModelViewerLessons.filterLessons (VIEW-02). </p>
      */
     @Test
     public void testSearchFindsMatchingLessons() {
@@ -222,6 +238,8 @@ public class ViewerLessonsTest {
 
     /**
      * Verifies that a search with no matching keyword returns an empty list.
+     *
+     * <p> Validates: ModelViewerLessons.filterLessons (VIEW-02). </p>
      */
     @Test
     public void testSearchReturnsEmptyWhenNoMatches() {
@@ -240,6 +258,8 @@ public class ViewerLessonsTest {
 
     /**
      * Verifies that an empty keyword returns all lessons.
+     *
+     * <p> Validates: ModelViewerLessons.filterLessons (VIEW-02). </p>
      */
     @Test
     public void testEmptyKeywordReturnsAllLessons() {

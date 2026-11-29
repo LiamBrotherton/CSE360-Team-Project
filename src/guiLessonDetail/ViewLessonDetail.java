@@ -50,6 +50,9 @@ import guiTools.GuiStyle;
  *
  * <p> Copyright: Lynn Robert Carter © 2025 </p>
  *
+ * <p> Phase 3 additions: the Writing help button (CON-AI-01 to CON-AI-03, manual test MT-W1)
+ * and the Statistics button (CUR-VIS-02, manual test MT-H04). </p>
+ *
  * @author Dhruv
  *
  * @version 1.00		2026-10-20 Initial version
@@ -108,6 +111,7 @@ public class ViewLessonDetail {
 
 	private static Button button_DeleteLesson = new Button("Delete lesson");
 	private static Button button_WritingHelp = new Button("Writing help");
+	/** Opens the statistics a Curator has shared; hidden when there are none. */
 	protected static Button button_ViewStatistics = new Button("Statistics");
 	private static Button button_BackToMyLessons = new Button("Back to my lessons");
 
