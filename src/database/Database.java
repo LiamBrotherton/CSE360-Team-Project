@@ -2029,8 +2029,8 @@ public class Database {
      * shared.  Use it only for text that holds nothing from another Contributor's lesson.
      * Replacing a summary automatically hides the new result until approved again.
      *
-     * <p> User story: CUR-STAT-03. Design: Architecture.pdf, Curator lesson locks and statistics
-     * visibility, Figure 1 and section 3.2; Detailed Design Figure 3 of that section. Tested by:
+     * <p> User story: CUR-STAT-03. Design: Curator Time and Effort Merge section of
+     * Architecture.pdf and Detailed Design.pdf. Tested by:
      * testing.CuratorSummaryVisibilityTest. </p>
      *
      * @param lessonId the lesson the summary belongs to
@@ -2047,9 +2047,8 @@ public class Database {
      * lesson's Contributor may read once it is shared.  Replacing a summary automatically hides
      * the new result until approved again.
      *
-     * <p> User story: CUR-STAT-03, CUR-VIS-02. Design: Architecture.pdf, Curator lesson locks and
-     * statistics visibility, Figure 1 and section 3.2; Detailed Design Figure 3 of that section.
-     * Tested by: testing.CuratorMergePrivacyTest. </p>
+     * <p> User story: CUR-STAT-03, CUR-VIS-02. Design: Curator Time and Effort Merge section of
+     * Architecture.pdf and Detailed Design.pdf. Tested by: testing.CuratorMergePrivacyTest. </p>
      *
      * @param lessonId the lesson the summary belongs to
      * @param summary the full text, read only by Curators

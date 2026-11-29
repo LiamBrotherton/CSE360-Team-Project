@@ -19,7 +19,7 @@ import guiTools.GuiStyle;
  *
  * <p> Design: Curator AI tools section of Architecture.pdf and Detailed Design.pdf. </p>
  *
- * <p> Tested by: manual test MT-01 for opening the page; no automated test. </p>
+ * <p> Tested by: manual tests MT-01 to MT-04; no automated test. </p>
  *
  * @author Ravi Srinivasan
  */
@@ -47,7 +47,7 @@ public class ViewCuratorAI {
 
     /**
      * Shows the Curator AI Tools page, building it the first time.
-     * <p> User story: CUR-KEY-01 and CUR-EDIT-01. Tested by: manual test MT-01. </p>
+     * <p> User story: CUR-KEY-01 and CUR-EDIT-01. Tested by: manual tests MT-01 and MT-04. </p>
      *
      * @param ps the application window
      * @param user the signed-in Curator
@@ -65,7 +65,8 @@ public class ViewCuratorAI {
 
 	/**
 	 * Builds the page: the text to work on, the result, and the buttons.
-	 * <p> User story: CUR-KEY-01 and CUR-EDIT-01. Tested by: no automated test of the page itself.
+	 * <p> User story: CUR-KEY-01 and CUR-EDIT-01. Tested by: manual tests MT-02 and MT-03; no
+	 * automated test of the page itself.
 	 * </p>
 	 */
     @SuppressWarnings("unused")

@@ -20,8 +20,9 @@ import entityClasses.LessonsLearned;
  *
  * <p> User story: CUR-STAT-01 to CUR-STAT-03 and CUR-VIS-01. </p>
  *
- * <p> Design: Architecture.pdf, Curator lesson locks and statistics visibility, Figure 1 and
- * section 3.2; Detailed Design Figure 3 of that section. </p>
+ * <p> Design: Curator Time and Effort Merge section of Architecture.pdf and Detailed
+ * Design.pdf; sharing the saved summary is in the Curator lesson locks and statistics
+ * visibility section. </p>
  *
  * <p> Tested by: testing.CuratorMergePrivacyTest and testing.CuratorSummaryVisibilityTest for
  * the rules behind the buttons; manual test MT-H03. </p>

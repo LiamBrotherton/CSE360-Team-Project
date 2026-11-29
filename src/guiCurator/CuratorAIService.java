@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
  *
  * <p> Design: Curator AI tools section of Architecture.pdf and Detailed Design.pdf. </p>
  *
- * <p> Tested by: no automated test. </p>
+ * <p> Tested by: manual test MT-02; no automated test. </p>
  */
 public class CuratorAIService {
 
@@ -27,7 +27,7 @@ public class CuratorAIService {
      * service: it returns up to ten different words that are longer than four letters, in lower
      * case, in the order they first appear.
      *
-     * <p> User story: CUR-KEY-01. Tested by: no automated test. </p>
+     * <p> User story: CUR-KEY-01. Tested by: manual test MT-02; no automated test. </p>
      *
      * @param lessonTitle the lesson title, which may be empty
      * @param lessonBody the lesson text
@@ -53,7 +53,7 @@ public class CuratorAIService {
      * Stand-in for AI refinement of a lesson.  It does not change the wording: it returns the
      * text, trimmed, under a label that names the instruction.
      *
-     * <p> User story: CUR-EDIT-01. Tested by: no automated test. </p>
+     * <p> User story: CUR-EDIT-01. Tested by: manual test MT-02; no automated test. </p>
      *
      * @param originalText the text to refine
      * @param instruction what the refinement should aim for

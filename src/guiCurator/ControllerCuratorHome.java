@@ -92,7 +92,7 @@ public class ControllerCuratorHome {
     /**
      * Opens the Curator AI Tools page.
      * <p> User story: CUR-KEY-01 and CUR-EDIT-01. Design: Curator AI tools section of
-     * Architecture.pdf and Detailed Design.pdf. Tested by: manual test MT-01. </p>
+     * Architecture.pdf and Detailed Design.pdf. Tested by: manual tests MT-01 and MT-04. </p>
      */
     protected static void performAITools() {
         guiCuratorAI.ViewCuratorAI.displayCuratorAI(

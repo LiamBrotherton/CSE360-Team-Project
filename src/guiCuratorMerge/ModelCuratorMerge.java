@@ -18,7 +18,8 @@ import entityClasses.User;
  * (what a Contributor may read), together with the Phase 2 rule that a Contributor cannot view other
  * Contributors' submissions.</p>
  *
- * <p> Design: Model of the Curator Time and Effort page (MVC); it stores through
+ * <p> Design: Model of the Curator Time and Effort page (MVC), in the Curator Time and Effort
+ * Merge section of Architecture.pdf and Detailed Design.pdf; it stores through
  * Database.saveCuratorSummary.</p>
  *
  * <p> Tested by: testing.CuratorMergePrivacyTest.</p>
